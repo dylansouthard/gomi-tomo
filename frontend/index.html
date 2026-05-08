@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gomi Tomo Schedule Tester</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="search-pane" aria-label="Area search">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow" id="app-eyebrow">Nishinomiya</p>
+            <h1 id="app-title">Garbage Collection</h1>
+          </div>
+          <div class="brand-actions">
+            <button class="language-toggle" id="language-toggle" type="button">日本語</button>
+            <span class="count-pill" id="area-count">...</span>
+          </div>
+        </div>
+
+        <label class="search-label" id="search-label" for="area-search">Area</label>
+        <div class="search-box">
+          <input
+            id="area-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Yasui-cho, 安井町, ヤスイチョウ, 340"
+          >
+          <button id="clear-search" type="button" aria-label="Clear search" title="Clear search">×</button>
+        </div>
+
+        <div class="result-meta" id="result-meta" aria-live="polite"></div>
+        <ol class="result-list" id="area-results"></ol>
+      </section>
+
+      <section class="schedule-pane" aria-live="polite">
+        <div class="empty-state" id="empty-state">
+          <p class="eyebrow" id="empty-eyebrow">Select Area</p>
+          <h2 id="empty-heading">Choose a town to view collection days.</h2>
+        </div>
+
+        <article class="area-detail hidden" id="area-detail">
+          <header class="area-header">
+            <div>
+              <p class="eyebrow" id="selected-id"></p>
+              <h2 id="selected-name"></h2>
+              <p class="reading-line" id="selected-reading"></p>
+            </div>
+            <a id="city-calendar-link" class="city-link" target="_blank" rel="noreferrer">City calendar</a>
+          </header>
+
+          <section class="mobile-home" id="mobile-home" aria-label="Mobile home prototype">
+            <section class="mobile-today-card">
+              <p class="eyebrow" id="mobile-today-label">Today</p>
+              <h3 id="mobile-today-title">Today's garbage</h3>
+              <p class="mobile-date" id="mobile-today-date"></p>
+              <div class="mobile-today-pickups" id="mobile-today-pickups"></div>
+            </section>
+
+            <section class="mobile-upcoming-card">
+              <p class="eyebrow" id="mobile-upcoming-label">Upcoming</p>
+              <div class="mobile-upcoming-list" id="mobile-upcoming-list"></div>
+            </section>
+          </section>
+
+          <section class="summary-stack" aria-label="Collection summary">
+            <section class="today-panel">
+              <div>
+                <p class="eyebrow" id="today-label">Today</p>
+                <h3 id="today-heading"></h3>
+              </div>
+              <div class="pickup-list" id="today-pickups"></div>
+            </section>
+
+            <section class="week-panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow" id="week-label">This Week</p>
+                  <h3 id="week-heading"></h3>
+                </div>
+              </div>
+              <div class="week-grid" id="week-grid"></div>
+            </section>
+          </section>
+
+          <div class="section-heading full-schedule-heading">
+            <div>
+              <p class="eyebrow" id="full-label">All Categories</p>
+              <h3 id="full-heading">Full collection schedule</h3>
+            </div>
+          </div>
+          <div class="schedule-grid" id="schedule-grid"></div>
+        </article>
+      </section>
+    </main>
+
+    <div class="modal-shell hidden" id="waste-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <section class="modal-card">
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close details" title="Close details">×</button>
+        <p class="eyebrow" id="modal-eyebrow">Waste Type</p>
+        <h2 id="modal-title"></h2>
+        <p class="modal-subtitle" id="modal-subtitle"></p>
+        <img class="modal-image" id="modal-image" alt="">
+
+        <section class="modal-section">
+          <h3 id="modal-days-label">Collection days</h3>
+          <div class="schedule-card__days" id="modal-days"></div>
+        </section>
+
+        <section class="modal-section">
+          <h3 id="modal-items-label">Accepted items</h3>
+          <ul class="item-list modal-item-list" id="modal-items"></ul>
+        </section>
+
+        <a class="modal-official-link" id="modal-official-link" target="_blank" rel="noreferrer">Official sorting details</a>
+      </section>
+    </div>
+
+    <template id="area-result-template">
+      <li>
+        <button class="area-result" type="button">
+          <span class="area-result__name"></span>
+          <span class="area-result__reading"></span>
+        </button>
+      </li>
+    </template>
+
+    <template id="schedule-card-template">
+      <section class="schedule-card">
+        <header class="schedule-card__header">
+          <div>
+            <p class="schedule-card__eng"></p>
+            <h3 class="schedule-card__name"></h3>
+          </div>
+          <span class="schedule-card__raw"></span>
+        </header>
+        <div class="schedule-card__days"></div>
+        <ul class="item-list"></ul>
+        <button class="detail-link detail-button" type="button">Details</button>
+      </section>
+    </template>
+
+    <script src="data/areas.js" defer></script>
+    <script src="data/schedules.js" defer></script>
+    <script src="data/waste_types.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
